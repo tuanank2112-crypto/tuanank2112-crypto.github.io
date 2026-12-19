@@ -6,7 +6,7 @@ window.LENQ_VI = {
   "lang.label": "Ngôn ngữ",
   "sub.aria": "Mục trong trang",
   "sub.foot": "Số liệu có log, video, hash kiểm chứng trong repo <a href=\"https://github.com/tuanank2112-crypto/modelopt101\" target=\"_blank\" rel=\"noopener\">modelopt101 ↗</a>",
-  "chip.open": "Sẵn sàng cho vị trí AI / Edge AI",
+  "chip.open": "Sẵn sàng từ 02/2027",
 
   "p.overview": "Tổng quan",
   "p.case": "Case Study",
@@ -15,9 +15,9 @@ window.LENQ_VI = {
   "p.about": "Stack &amp; Học vấn",
 
   /* Overview */
-  "ov.status": "R&amp;D Intern @ VinRobotics · Sẵn sàng cho vị trí AI / Edge AI",
+  "ov.status": "Cựu R&amp;D Intern @ VinRobotics · Sẵn sàng làm full-time từ 02/2027",
   "ov.loc": "Hà Nội, Việt Nam",
-  "ov.summary": "Sinh viên năm cuối <strong>Kỹ thuật Điều khiển &amp; Tự động hóa (ĐH Bách Khoa Hà Nội)</strong>, hiện là <strong>R&amp;D Intern tại VinRobotics</strong>. Chuyên tối ưu hóa mô hình AI/VLA trên phần cứng biên (Edge/CUDA) và xây dựng hệ thống AI Agent, tự động hóa quy trình thực tế cho doanh nghiệp.",
+  "ov.summary": "Sinh viên năm cuối <strong>Kỹ thuật Điều khiển &amp; Tự động hóa (ĐH Bách Khoa Hà Nội)</strong>, từng là <strong>R&amp;D Intern tại VinRobotics</strong>. Chuyên tối ưu hóa mô hình AI/VLA trên phần cứng biên (Edge/CUDA) và xây dựng hệ thống AI Agent, tự động hóa quy trình thực tế cho doanh nghiệp.",
   "ov.ring.top": "GR00T N1.7 trên GPU 4 GB",
   "ov.ring.bottom": "mỗi lần dự đoán",
   "ov.ring.badge": "~41× nhanh hơn",
@@ -33,9 +33,9 @@ window.LENQ_VI = {
   "ov.bench.lat": "Độ trễ",
   "ov.bench.pr": "PR #82 trên vla.cpp",
   "ov.bench.case": "Xem case study",
-  "ov.now.k": "Đang làm",
-  "ov.now.when": "10/2026 – nay · Gia Lâm, Hà Nội",
-  "ov.now.desc": "Tối ưu và benchmark mô hình robot Vision-Language-Action trên GPU biên 4 GB. Đóng góp trực tiếp vào <a class=\"link\" href=\"https://github.com/VinRobotics/vla.cpp\" target=\"_blank\" rel=\"noopener\" style=\"font-size:14px\">VinRobotics/vla.cpp</a>.",
+  "ov.now.k": "Gần nhất",
+  "ov.now.when": "10/2026 – 12/2026 · Gia Lâm, Hà Nội",
+  "ov.now.desc": "Đã tối ưu và benchmark mô hình robot Vision-Language-Action trên GPU biên 4 GB. Đóng góp trực tiếp vào <a class=\"link\" href=\"https://github.com/VinRobotics/vla.cpp\" target=\"_blank\" rel=\"noopener\" style=\"font-size:14px\">VinRobotics/vla.cpp</a>.",
 
   /* Case study */
   "cs.h1": "Edge AI trên GPU 4 GB",
@@ -124,7 +124,7 @@ window.LENQ_VI = {
   /* Experience */
   "ex.h1": "Kinh nghiệm làm việc",
   "ex.lead": "Từ tối ưu mô hình robot trên phần cứng hạn chế đến hệ thống AI Automation và dự án freelance cho doanh nghiệp.",
-  "ex.1d": "10/2026 – nay · Gia Lâm, Hà Nội",
+  "ex.1d": "10/2026 – 12/2026 · Gia Lâm, Hà Nội",
   "ex.1a": "Tối ưu hóa và benchmark các mô hình <strong>Vision-Language-Action (VLA)</strong> lượng tử hóa (GR00T N1.7, GR00T N1.5, SmolVLA, ACT, Octo-Small) trong giới hạn 4 GB VRAM trên GPU Turing (NVIDIA Quadro T2000).",
   "ex.1b": "Đưa <strong>GR00T N1.7 (4.7 GB) chạy trên GPU 4 GB</strong>: từ 12.5 s xuống <strong>0.30 s mỗi lần dự đoán</strong>, robot thành công 30/30. GR00T N1.5 từ hết VRAM xuống 0.63 s, 28/30.",
   "ex.1c": "Tìm ra nguyên nhân gốc khiến mọi mô hình lỗi ở cấu hình mặc định (kernel chỉ build cho sm_80): sau bản vá, <strong>8/9 mô hình chạy được</strong>. Kiểm thử SmolVLA trên LIBERO-Object: <strong>173/200 episode (86.5%)</strong>, kèm 200 video.",
