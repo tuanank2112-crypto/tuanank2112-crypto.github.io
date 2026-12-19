@@ -592,7 +592,7 @@
             <div class="p-4 rounded-xl bg-bg/60 border border-borderDark">
               <p class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Quantization</p>
               <p class="font-mono text-lg font-bold text-sky-300 leading-snug">3.9× nhỏ hơn</p>
-              <p class="text-xs text-slate-400 mt-1.5">INT8 per-channel, accuracy giữ nguyên (97.67% → 97.68%), sai số trọng số −51%.</p>
+              <p class="text-xs text-slate-400 mt-1.5">INT8 per-channel, accuracy giữ nguyên 99.71%, sai số trọng số giảm 57.9% so với per-tensor.</p>
             </div>
             <div class="p-4 rounded-xl bg-bg/60 border border-borderDark">
               <p class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Distillation</p>
@@ -611,8 +611,8 @@
             </div>
             <div class="p-4 rounded-xl bg-bg/60 border border-borderDark">
               <p class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">GPU Kernel</p>
-              <p class="font-mono text-lg font-bold text-sky-300 leading-snug">Triton GEMM</p>
-              <p class="text-xs text-slate-400 mt-1.5">Tự viết kernel nhân ma trận với tiling SRAM và L2 cache grouping, kiểm tra khớp kết quả torch.matmul.</p>
+              <p class="font-mono text-lg font-bold text-sky-300 leading-snug">1.64× nhanh hơn</p>
+              <p class="text-xs text-slate-400 mt-1.5">Tự viết GEMM kernel bằng Triton (tiling SRAM, L2 cache grouping): nhanh hơn torch.matmul 1.55–1.68× trên T2000, kết quả khớp.</p>
             </div>
           </div>
         </article>
