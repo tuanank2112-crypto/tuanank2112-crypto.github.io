@@ -35,6 +35,7 @@
       <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-400">
         <a href="#experience" class="hover:text-slate-100 transition">Kinh nghiệm</a>
         <a href="#benchmarks" class="hover:text-slate-100 transition">Benchmarks</a>
+        <a href="#casestudies" class="hover:text-slate-100 transition">Case Study</a>
         <a href="#projects" class="hover:text-slate-100 transition">Dự án</a>
         <a href="#stack" class="hover:text-slate-100 transition">Tech Stack</a>
         <a href="#education" class="hover:text-slate-100 transition">Học vấn &amp; Chứng chỉ</a>
@@ -52,6 +53,7 @@
     <div id="mobileMenu" class="hidden md:hidden border-t border-borderDark bg-bg/95 backdrop-blur-md px-5 py-4 space-y-2 text-sm font-medium text-slate-300">
       <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-surface hover:text-accent transition">Kinh nghiệm</a>
       <a href="#benchmarks" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-surface hover:text-accent transition">Benchmarks</a>
+      <a href="#casestudies" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-surface hover:text-accent transition">Case Study</a>
       <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-surface hover:text-accent transition">Dự án</a>
       <a href="#stack" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-surface hover:text-accent transition">Tech Stack</a>
       <a href="#education" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-surface hover:text-accent transition">Học vấn &amp; Chứng chỉ</a>
@@ -149,6 +151,12 @@
           <ul class="list-disc pl-5 space-y-2.5 text-sm sm:text-base text-slate-400">
             <li>
               Tối ưu hóa và benchmark các mô hình <strong class="text-slate-200 font-medium">Vision-Language-Action (VLA)</strong> lượng tử hóa (<em class="text-slate-300">GR00T N1.7, GR00T N1.5, SmolVLA, ACT, Octo-Small</em>) chạy ổn định trong giới hạn 4GB VRAM trên GPU kiến trúc Turing (NVIDIA Quadro T2000).
+            </li>
+            <li>
+              Đưa <strong class="text-slate-200 font-medium">GR00T N1.7 (4.7 GB) chạy trên GPU 4 GB</strong>: từ 12.5 s xuống <strong class="text-slate-200 font-medium">0.30 s mỗi lần dự đoán</strong>, robot thành công 30/30. GR00T N1.5 từ hết VRAM xuống 0.63 s, 28/30. <a href="#casestudies" class="text-accent hover:underline">Xem case study ↓</a>
+            </li>
+            <li>
+              Tìm ra nguyên nhân gốc khiến mọi mô hình lỗi ở cấu hình mặc định (kernel chỉ build cho sm_80): sau bản vá, <strong class="text-slate-200 font-medium">8/9 mô hình chạy được</strong>. Kiểm thử SmolVLA trên LIBERO-Object: <strong class="text-slate-200 font-medium">173/200 episode (86.5%)</strong>, kèm 200 video.
             </li>
             <li>
               Đóng góp trực tiếp vào repo <a href="https://github.com/VinRobotics/vla.cpp" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline font-medium">VinRobotics/vla.cpp</a> với PR đã merge:
@@ -400,6 +408,237 @@
       </div>
     </section>
 
+    <!-- 3b. CASE STUDIES (source: modelopt101 reports + VinRobotics/vla.cpp docs) -->
+    <section id="casestudies" class="py-16 border-b border-borderDark scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 mb-2">Case Study: Edge AI trên GPU 4GB</h2>
+          <p class="text-slate-400 text-sm sm:text-base max-w-3xl">
+            Tối ưu và kiểm thử mô hình robot VLA trên <span class="text-slate-200 font-medium">NVIDIA Quadro T2000 (4 GB, Turing sm_75, không có tensor core)</span>. Mỗi số liệu đều đi kèm log, video hoặc hash để kiểm chứng.
+          </p>
+        </div>
+        <a href="https://github.com/tuanank2112-crypto/modelopt101" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/25 text-sky-300 font-mono text-xs font-medium transition w-fit shrink-0">
+          Repo modelopt101 ↗
+        </a>
+      </div>
+
+      <div class="space-y-6">
+
+        <!-- CASE 1: GR00T on 4GB -->
+        <article class="rounded-2xl bg-surface border border-borderDark overflow-hidden">
+          <div class="p-6 sm:p-8 border-b border-borderDark bg-gradient-to-br from-sky-500/10 via-transparent to-transparent">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/25">Case 01</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-bg text-slate-400 border border-borderDark">GR00T N1.5 · N1.7</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-bg text-slate-400 border border-borderDark">Q8_0 · CUDA · LIBERO</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-100 mb-2">GR00T trên GPU 4GB: từ “không dùng được” đến 0.30 s mỗi lần dự đoán</h3>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl">
+              GR00T N1.7 nặng 4.7 GB, lớn hơn cả card 4 GB. Bản gốc <strong class="text-slate-200 font-medium">không báo lỗi nhưng mất 12.5 s mỗi lần dự đoán</strong>, vì phần không vừa VRAM bị âm thầm đẩy sang RAM hệ thống. GR00T N1.5 thì hết VRAM ngay ở cấu hình mặc định.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-5">
+            <!-- Approach -->
+            <div class="lg:col-span-3 p-6 sm:p-8 lg:border-r border-borderDark">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-accent mb-4">Cách làm: 3 thay đổi đi cùng nhau</h4>
+              <ol class="space-y-4">
+                <li class="flex gap-3">
+                  <span class="shrink-0 w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-500/25 text-sky-300 font-mono text-xs flex items-center justify-center">1</span>
+                  <div class="text-sm text-slate-400"><strong class="text-slate-200 font-medium">Lượng tử hóa chọn lọc theo khối (Q8_0).</strong> Đo độ lệch của từng khối: nén phần vision làm đầu ra lệch gấp 3 lần, nên phần đó giữ nguyên độ chính xác.</div>
+                </li>
+                <li class="flex gap-3">
+                  <span class="shrink-0 w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-500/25 text-sky-300 font-mono text-xs flex items-center justify-center">2</span>
+                  <div class="text-sm text-slate-400"><strong class="text-slate-200 font-medium">Build đúng kernel cho card không có tensor core</strong> (Turing sm_75), thay vì kernel viết cho thế hệ GPU mới hơn.</div>
+                </li>
+                <li class="flex gap-3">
+                  <span class="shrink-0 w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-500/25 text-sky-300 font-mono text-xs flex items-center justify-center">3</span>
+                  <div class="text-sm text-slate-400"><strong class="text-slate-200 font-medium">Bỏ việc thừa trong code</strong> của engine suy luận.</div>
+                </li>
+              </ol>
+              <div class="mt-6 p-4 rounded-xl bg-bg/70 border border-borderDark">
+                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-1.5">Cổng chất lượng 2 tầng</p>
+                <p class="text-sm text-slate-400">(a) Độ lệch số so với mô hình gốc; (b) robot làm lại <strong class="text-slate-200 font-medium">cùng 30 kịch bản LIBERO-Object</strong> để so sánh từng cặp. Nhanh mà sai thì vô dụng với robot.</p>
+              </div>
+            </div>
+
+            <!-- Results -->
+            <div class="lg:col-span-2 p-6 sm:p-8 bg-bg/40">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-accent mb-4">Kết quả</h4>
+              <div class="grid grid-cols-2 gap-3 mb-5">
+                <div class="p-4 rounded-xl bg-surface border border-borderDark">
+                  <p class="font-mono text-2xl font-bold text-sky-300">~41×</p>
+                  <p class="text-xs text-slate-400 mt-1">N1.7 nhanh hơn<br><span class="font-mono">12.5 s → 0.30 s</span></p>
+                </div>
+                <div class="p-4 rounded-xl bg-surface border border-borderDark">
+                  <p class="font-mono text-2xl font-bold text-emerald-400">30/30</p>
+                  <p class="text-xs text-slate-400 mt-1">N1.7 tối ưu<br>robot thành công</p>
+                </div>
+                <div class="p-4 rounded-xl bg-surface border border-borderDark">
+                  <p class="font-mono text-2xl font-bold text-sky-300">6.8×</p>
+                  <p class="text-xs text-slate-400 mt-1">N1.5 nhanh hơn<br><span class="font-mono">4.3 s → 0.63 s</span></p>
+                </div>
+                <div class="p-4 rounded-xl bg-surface border border-borderDark">
+                  <p class="font-mono text-2xl font-bold text-emerald-400">28/30</p>
+                  <p class="text-xs text-slate-400 mt-1">N1.5 tối ưu<br>(bản gốc 27/30)</p>
+                </div>
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-borderDark">
+                <table class="w-full text-xs font-mono">
+                  <thead class="bg-surface text-slate-400">
+                    <tr><th class="text-left px-3 py-2 font-medium">Phiên bản</th><th class="text-right px-3 py-2 font-medium">/dự đoán</th><th class="text-right px-3 py-2 font-medium">VRAM</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-borderDark text-slate-300">
+                    <tr><td class="px-3 py-2">N1.5 gốc (F16)</td><td class="text-right px-3 py-2">4.3 s</td><td class="text-right px-3 py-2">3.6 GB</td></tr>
+                    <tr><td class="px-3 py-2 text-sky-300">N1.5 tối ưu</td><td class="text-right px-3 py-2 text-sky-300">0.63 s</td><td class="text-right px-3 py-2 text-sky-300">2.5 GB</td></tr>
+                    <tr><td class="px-3 py-2">N1.7 gốc</td><td class="text-right px-3 py-2">12.5 s</td><td class="text-right px-3 py-2 text-rose-300">tràn RAM</td></tr>
+                    <tr><td class="px-3 py-2 text-sky-300">N1.7 tối ưu</td><td class="text-right px-3 py-2 text-sky-300">0.30 s</td><td class="text-right px-3 py-2 text-sky-300">2.9 GB</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="text-xs text-slate-500 mt-3">30 episode đủ để kết luận bản nhanh không kém bản gốc, chưa đủ để nói bản nào tốt hơn.</p>
+              <a href="https://github.com/tuanank2112-crypto/modelopt101/blob/main/WEEKLY_REPORT_03-07_11.md" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 font-mono text-xs text-accent hover:underline">Đọc báo cáo tuần ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- CASE 2: Root cause -->
+          <article class="p-6 sm:p-7 rounded-2xl bg-surface border border-borderDark flex flex-col">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-300 border border-violet-500/25">Case 02</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-bg text-slate-400 border border-borderDark">Root cause · CUDA build</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-100 mb-2">Tìm nguyên nhân gốc: 8/9 mô hình chạy lại được ở cấu hình mặc định</h3>
+            <p class="text-sm text-slate-400 mb-4">
+              Ban đầu <strong class="text-slate-200 font-medium">mọi mô hình đều lỗi</strong> ở cấu hình mặc định trên T2000, và thông báo lỗi che mất nguyên nhân thật. Không chấp nhận lời giải thích đầu tiên vì chỉ là phỏng đoán, tiếp tục truy vết đến nguyên nhân thật: một phần kernel <span class="font-mono text-slate-300">fused</span> chỉ được biên dịch cho <span class="font-mono text-slate-300">sm_80</span>, trong khi T2000 là <span class="font-mono text-slate-300">sm_75</span>. Bản vá Turing bỏ các GEMM chỉ dành cho Ampere và chuyển sang fallback có sẵn.
+            </p>
+            <div class="overflow-x-auto rounded-xl border border-borderDark mb-4">
+              <table class="w-full text-xs font-mono">
+                <thead class="bg-bg/70 text-slate-400">
+                  <tr><th class="text-left px-3 py-2 font-medium">Mô hình (mặc định)</th><th class="text-right px-3 py-2 font-medium">Mean ms</th><th class="text-right px-3 py-2 font-medium">Peak VRAM</th></tr>
+                </thead>
+                <tbody class="divide-y divide-borderDark text-slate-300">
+                  <tr><td class="px-3 py-1.5">Octo-Small</td><td class="text-right px-3 py-1.5 text-emerald-400">24.6</td><td class="text-right px-3 py-1.5">627 MiB</td></tr>
+                  <tr><td class="px-3 py-1.5">ACT (640×480)</td><td class="text-right px-3 py-1.5 text-emerald-400">48.7</td><td class="text-right px-3 py-1.5">213 MiB</td></tr>
+                  <tr><td class="px-3 py-1.5">TurboVLA</td><td class="text-right px-3 py-1.5">105.5</td><td class="text-right px-3 py-1.5">923 MiB</td></tr>
+                  <tr><td class="px-3 py-1.5">VLA-Adapter</td><td class="text-right px-3 py-1.5">514.3</td><td class="text-right px-3 py-1.5">2865 MiB</td></tr>
+                  <tr><td class="px-3 py-1.5">SmolVLA</td><td class="text-right px-3 py-1.5">535.0</td><td class="text-right px-3 py-1.5">2023 MiB</td></tr>
+                  <tr><td class="px-3 py-1.5">Evo-1</td><td class="text-right px-3 py-1.5">1117.0</td><td class="text-right px-3 py-1.5">1547 MiB</td></tr>
+                  <tr><td class="px-3 py-1.5">BitVLA</td><td class="text-right px-3 py-1.5">1287.5</td><td class="text-right px-3 py-1.5">1255 MiB</td></tr>
+                  <tr><td class="px-3 py-1.5">VLA-JEPA</td><td class="text-right px-3 py-1.5">2345.8</td><td class="text-right px-3 py-1.5">3925 MiB</td></tr>
+                  <tr><td class="px-3 py-1.5">GR00T N1.5</td><td class="text-right px-3 py-1.5 text-amber-300" colspan="2">hết VRAM → xử lý riêng (Case 01)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="font-mono text-[11px] px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">9/9 checkpoint khớp SHA-256 Hugging Face</span>
+              <span class="font-mono text-[11px] px-2 py-1 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/20">PR #82 đã merge upstream</span>
+            </div>
+            <div class="mt-auto flex flex-wrap gap-4 font-mono text-xs">
+              <a href="https://github.com/VinRobotics/vla.cpp/blob/main/docs/benchmark/t2000.md" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">Báo cáo T2000 trên vla.cpp ↗</a>
+              <a href="https://github.com/VinRobotics/vla.cpp/pull/82" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">PR #82 ↗</a>
+            </div>
+          </article>
+
+          <!-- CASE 3: SmolVLA robot eval -->
+          <article class="p-6 sm:p-7 rounded-2xl bg-surface border border-borderDark flex flex-col">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Case 03</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-bg text-slate-400 border border-borderDark">SmolVLA · LIBERO-Object · 200 video</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-100 mb-2">Kiểm thử robot SmolVLA: 173/200 episode thành công trên GPU</h3>
+            <p class="text-sm text-slate-400 mb-4">
+              10 task × 20 episode, trọng số FP16, 2 camera 512×512, action chunk 50 (thực thi 10 rồi dự đoán lại), tối đa 500 bước mỗi episode. Giữ nguyên cấu hình cho đến khi xong đủ 200 episode để không trộn hai cấu hình trong một bộ kết quả. Cả <strong class="text-slate-200 font-medium">200 video H.264 đã được xác thực bằng ffprobe</strong>.
+            </p>
+            <div class="flex items-end gap-4 mb-4">
+              <p class="font-mono text-4xl font-bold text-emerald-400">86.5%</p>
+              <p class="text-xs text-slate-400 pb-1.5">173 thành công · 27 thất bại · 0 bị hủy<br>mean <span class="font-mono text-slate-300">544.1 ms/predict</span> (3 warmup + 20 lần × 3 tiến trình)</p>
+            </div>
+            <div class="space-y-1.5 mb-5">
+              <!-- per-task success; width = success % -->
+              <div class="flex items-center gap-2 text-xs"><span class="w-28 shrink-0 text-slate-400 truncate">Alphabet soup</span><div class="flex-1 h-2 bg-bg rounded-full border border-borderDark overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:100%"></div></div><span class="w-11 text-right font-mono text-slate-300">20/20</span></div>
+              <div class="flex items-center gap-2 text-xs"><span class="w-28 shrink-0 text-slate-400 truncate">Cream cheese</span><div class="flex-1 h-2 bg-bg rounded-full border border-borderDark overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:95%"></div></div><span class="w-11 text-right font-mono text-slate-300">19/20</span></div>
+              <div class="flex items-center gap-2 text-xs"><span class="w-28 shrink-0 text-slate-400 truncate">Salad dressing</span><div class="flex-1 h-2 bg-bg rounded-full border border-borderDark overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:90%"></div></div><span class="w-11 text-right font-mono text-slate-300">18/20</span></div>
+              <div class="flex items-center gap-2 text-xs"><span class="w-28 shrink-0 text-slate-400 truncate">BBQ sauce</span><div class="flex-1 h-2 bg-bg rounded-full border border-borderDark overflow-hidden"><div class="h-full bg-amber-400 rounded-full" style="width:70%"></div></div><span class="w-11 text-right font-mono text-slate-300">14/20</span></div>
+              <div class="flex items-center gap-2 text-xs"><span class="w-28 shrink-0 text-slate-400 truncate">Ketchup</span><div class="flex-1 h-2 bg-bg rounded-full border border-borderDark overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:95%"></div></div><span class="w-11 text-right font-mono text-slate-300">19/20</span></div>
+              <div class="flex items-center gap-2 text-xs"><span class="w-28 shrink-0 text-slate-400 truncate">Tomato sauce</span><div class="flex-1 h-2 bg-bg rounded-full border border-borderDark overflow-hidden"><div class="h-full bg-amber-400 rounded-full" style="width:55%"></div></div><span class="w-11 text-right font-mono text-slate-300">11/20</span></div>
+              <div class="flex items-center gap-2 text-xs"><span class="w-28 shrink-0 text-slate-400 truncate">Butter</span><div class="flex-1 h-2 bg-bg rounded-full border border-borderDark overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:100%"></div></div><span class="w-11 text-right font-mono text-slate-300">20/20</span></div>
+              <div class="flex items-center gap-2 text-xs"><span class="w-28 shrink-0 text-slate-400 truncate">Milk</span><div class="flex-1 h-2 bg-bg rounded-full border border-borderDark overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:95%"></div></div><span class="w-11 text-right font-mono text-slate-300">19/20</span></div>
+              <div class="flex items-center gap-2 text-xs"><span class="w-28 shrink-0 text-slate-400 truncate">Chocolate pudding</span><div class="flex-1 h-2 bg-bg rounded-full border border-borderDark overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:85%"></div></div><span class="w-11 text-right font-mono text-slate-300">17/20</span></div>
+              <div class="flex items-center gap-2 text-xs"><span class="w-28 shrink-0 text-slate-400 truncate">Orange juice</span><div class="flex-1 h-2 bg-bg rounded-full border border-borderDark overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:80%"></div></div><span class="w-11 text-right font-mono text-slate-300">16/20</span></div>
+            </div>
+            <div class="mt-auto flex flex-wrap gap-4 font-mono text-xs">
+              <a href="https://github.com/tuanank2112-crypto/modelopt101/blob/main/robot-results/BAO_CAO_KIEM_THU_ROBOT.md" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">Báo cáo kiểm thử ↗</a>
+              <a href="https://github.com/tuanank2112-crypto/modelopt101/blob/main/robot-results/DANH_SACH_VIDEO_GPU.md" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">Xem 200 video ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- CASE 4: ModelOpt101 techniques -->
+        <article class="p-6 sm:p-7 rounded-2xl bg-surface border border-borderDark">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/25">Case 04</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-bg text-slate-400 border border-borderDark">PyTorch · Triton · MNIST</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-100 mb-1">ModelOpt101: tự cài đặt và đo 5 kỹ thuật tối ưu mô hình</h3>
+              <p class="text-sm text-slate-400">Hoàn thành 5 notebook, chạy trên T2000, kèm 2 báo cáo kỹ thuật giải thích công thức, lời giải và số đo.</p>
+            </div>
+            <a href="https://github.com/tuanank2112-crypto/modelopt101/blob/main/BAO_CAO_CAC_BAI_TOAN_MODELOPT_CON_LAI.md" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-accent hover:underline shrink-0">Báo cáo kỹ thuật ↗</a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="p-4 rounded-xl bg-bg/60 border border-borderDark">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Quantization</p>
+              <p class="font-mono text-lg font-bold text-sky-300 leading-snug">3.9× nhỏ hơn</p>
+              <p class="text-xs text-slate-400 mt-1.5">INT8 per-channel, accuracy giữ nguyên (97.67% → 97.68%), sai số trọng số −51%.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-bg/60 border border-borderDark">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Distillation</p>
+              <p class="font-mono text-lg font-bold text-sky-300 leading-snug">79× ít tham số</p>
+              <p class="text-xs text-slate-400 mt-1.5">Student 14.5K tham số so với teacher 1.15M; nhờ KD tăng từ 99.26% lên 99.39%.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-bg/60 border border-borderDark">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Pruning</p>
+              <p class="font-mono text-lg font-bold text-sky-300 leading-snug">1.4× nhanh hơn</p>
+              <p class="text-xs text-slate-400 mt-1.5">Cắt tỉa có cấu trúc + fine-tune: nhỏ hơn 3.9×, accuracy 99.63% (gốc 99.70%).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-bg/60 border border-borderDark">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">NAS</p>
+              <p class="font-mono text-lg font-bold text-sky-300 leading-snug">1.5× nhanh hơn</p>
+              <p class="text-xs text-slate-400 mt-1.5">Tìm kiến trúc tự động: nhỏ hơn 1.7× và chính xác hơn mẫu thiết kế tay (99.51% so với 99.42%).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-bg/60 border border-borderDark">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">GPU Kernel</p>
+              <p class="font-mono text-lg font-bold text-sky-300 leading-snug">Triton GEMM</p>
+              <p class="text-xs text-slate-400 mt-1.5">Tự viết kernel nhân ma trận với tiling SRAM và L2 cache grouping, kiểm tra khớp kết quả torch.matmul.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Working principles (from weekly report insights) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl border border-borderDark bg-gradient-to-br from-surface to-bg">
+            <p class="font-mono text-xs text-accent mb-2">// Bài học 1</p>
+            <p class="font-semibold text-slate-100 mb-1">“Chạy được” chưa phải “dùng được”</p>
+            <p class="text-sm text-slate-400">Luôn đo thời gian và so VRAM đang dùng với kích thước mô hình. N1.7 không báo lỗi nhưng chậm 41 lần vì tràn sang RAM.</p>
+          </div>
+          <div class="p-5 rounded-2xl border border-borderDark bg-gradient-to-br from-surface to-bg">
+            <p class="font-mono text-xs text-accent mb-2">// Bài học 2</p>
+            <p class="font-semibold text-slate-100 mb-1">Tăng tốc phải đi kèm kiểm tra chất lượng</p>
+            <p class="text-sm text-slate-400">Không nén đều mọi phần. Đo độ lệch từng khối, rồi kiểm tra bằng robot trên cùng kịch bản trước khi chấp nhận.</p>
+          </div>
+          <div class="p-5 rounded-2xl border border-borderDark bg-gradient-to-br from-surface to-bg">
+            <p class="font-mono text-xs text-accent mb-2">// Bài học 3</p>
+            <p class="font-semibold text-slate-100 mb-1">Không chấp nhận kết luận thiếu bằng chứng</p>
+            <p class="text-sm text-slate-400">GR00T từng bị dán nhãn “không chạy được” quá sớm. Thử có hệ thống nhiều cách rồi mới kết luận.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- 4. FEATURED PROJECTS SECTION -->
     <section id="projects" class="py-16 border-b border-borderDark scroll-mt-16">
       <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 mb-2">Dự án tiêu biểu</h2>
@@ -447,6 +686,33 @@
               <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-sky-500/10 text-sky-300">C++</span>
               <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-sky-500/10 text-sky-300">CUDA</span>
               <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-sky-500/10 text-sky-300">VLA</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 1b: ModelOpt101 -->
+        <article class="project-card flex flex-col rounded-2xl bg-surface border border-borderDark overflow-hidden hover:border-sky-500/40 transition group" data-category="edge">
+          <div class="h-32 bg-gradient-to-br from-cyan-950/80 via-slate-900 to-bg border-b border-borderDark p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="p-2 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/20">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+              </span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">173/200 robot episodes</span>
+            </div>
+            <div class="font-mono text-xs text-slate-400">5 kỹ thuật tối ưu • 200 video LIBERO</div>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-100 text-base">ModelOpt101 &amp; Robot Eval</h3>
+              <a href="https://github.com/tuanank2112-crypto/modelopt101" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-accent hover:underline shrink-0">Repo ↗</a>
+            </div>
+            <p class="text-sm text-slate-400 mb-4 flex-1">
+              Quantization, distillation, pruning, NAS, Triton kernel trên T2000, kèm báo cáo kỹ thuật và kiểm thử robot SmolVLA 200 episode có video. <a href="#casestudies" class="text-accent hover:underline">Case study ↓</a>
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-sky-500/10 text-sky-300">PyTorch</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-sky-500/10 text-sky-300">Triton</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-sky-500/10 text-sky-300">LIBERO</span>
             </div>
           </div>
         </article>
