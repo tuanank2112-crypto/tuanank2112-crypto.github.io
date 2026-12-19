@@ -1,5 +1,5 @@
 /* lenq.dev portfolio — page router, dock + sub-menu indicators, scroll-spy,
-   project filters, theme toggle, count-up numbers, copy email. No deps. */
+   project filters, count-up numbers, copy email. No deps. */
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
@@ -25,10 +25,10 @@
   const STR = {
     en: { onPage: "On this page", filter: "Filter by group", projects: (n) => n + (n === 1 ? " project" : " projects"),
           lat: "ms per step · lower is better", vram: "Peak VRAM vs the 4.0 GB limit",
-          dark: "Dark mode", light: "Light mode", copied: "Email copied", site: "Lê Như Ý (lenq) — AI & Edge AI Engineer" },
+          copied: "Email copied", site: "Lê Như Ý (lenq) — AI & Edge AI Engineer" },
     vi: { onPage: "Trong trang này", filter: "Lọc theo nhóm", projects: (n) => n + " dự án",
           lat: "ms mỗi bước · thấp hơn là tốt hơn", vram: "VRAM đỉnh so với giới hạn 4.0 GB",
-          dark: "Giao diện tối", light: "Giao diện sáng", copied: "Đã copy email", site: "Lê Như Ý (lenq) — Kỹ sư AI & Edge AI" },
+          copied: "Đã copy email", site: "Lê Như Ý (lenq) — Kỹ sư AI & Edge AI" },
   };
   let lang = root.lang === "vi" ? "vi" : "en";
   const t = (k) => STR[lang][k];
@@ -257,22 +257,6 @@
     })
   );
 
-  /* ---------- Theme ---------- */
-  const themeIcon = $("#themeIcon"), themeTip = $("#themeTip");
-  function syncThemeUi() {
-    const dark = root.dataset.theme === "dark";
-    themeIcon.className = "ico " + (dark ? "i-moon" : "i-sun");
-    themeTip.textContent = dark ? t("light") : t("dark");
-  }
-  $("#themeToggle").addEventListener("click", () => {
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    const apply = () => { root.dataset.theme = next; syncThemeUi(); };
-    try { localStorage.setItem("lenq-theme", next); } catch (e) {}
-    if (document.startViewTransition && !reduced.matches) document.startViewTransition(apply);
-    else apply();
-  });
-  syncThemeUi();
-
   /* ---------- Copy email ---------- */
   const toast = $("#toast");
   let toastTimer;
@@ -299,7 +283,6 @@
     root.lang = next;
     try { localStorage.setItem("lenq-lang", next); } catch (e) {}
     applyText();
-    syncThemeUi();
     const benchOn = $("[data-bench][aria-pressed='true']");
     $("#benchNote").textContent = t(benchOn ? benchOn.dataset.bench : "lat");
     if (current) show(current.id, { force: true });
@@ -314,7 +297,6 @@
   /* ---------- Boot ---------- */
   applyText();
   $("#benchNote").textContent = t("lat");
-  syncThemeUi();
   show(resolve(), location.hash.slice(1) === "benchmarks" ? { section: "ov-bench" } : {});
   // Fonts change metrics; re-measure indicators once they are ready.
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { moveDockIndicator(); spy(); });

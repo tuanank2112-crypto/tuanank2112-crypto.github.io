@@ -2,7 +2,7 @@
    lenq.dev: "operator file" UI
    Clean industrial panels (thin rules, mono labels, square geometry,
    teal + hazard-yellow accents) floating over an animated anime-style
-   canvas background (assets/js/bg.js). Light + dark themes.
+   canvas background (assets/js/bg.js). Light theme only.
    Fonts: Saira Condensed (display), Geist (text), JetBrains Mono (labels).
    ===================================================================== */
 
@@ -47,39 +47,6 @@
   --dock-w: 64px;
   --head-h: 58px;
   --hazard: repeating-linear-gradient(-45deg, var(--yellow) 0 6px, var(--black) 6px 12px);
-}
-[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #070c18;
-  --panel: rgba(8, 14, 27, .74);
-  --panel-solid: rgba(14, 22, 38, .92);
-  --panel-2: rgba(120, 170, 220, .06);
-  --ink: #e6edf3;
-  --ink-2: #c9d4de;
-  --muted: #92a1af;
-  --faint: #66768a;
-  --line: rgba(170, 215, 255, .13);
-  --line-strong: rgba(170, 215, 255, .32);
-
-  --accent: #3fd3e6;
-  --accent-ink: #5fe0f0;
-  --accent-bg: rgba(63, 211, 230, .12);
-  --yellow: #ffd23f;
-  --black: #e8eef3;
-  --on-black: #08101c;
-  --dock-bg: rgba(5, 9, 18, .86);
-  --dock-ink: rgba(220, 235, 250, .5);
-
-  --success-ink: #4fd69b; --success-bg: rgba(79, 214, 155, .12);
-  --info-ink: #6cb5ff;    --info-bg: rgba(108, 181, 255, .12);
-  --warning-ink: #ffb648; --warning-bg: rgba(255, 182, 72, .12);
-  --danger-ink: #ff7a6b;  --danger-bg: rgba(255, 122, 107, .12);
-  --violet-ink: #b6a2ff;  --violet-bg: rgba(182, 162, 255, .12);
-
-  --c-mint: #3fd69b; --c-ocean: #3fd3e6; --c-amber: #ffb648; --c-violet: #a58cff;
-  --shadow: 0 24px 60px -20px rgba(0, 0, 0, .7);
-  --card-shadow: 0 12px 30px -18px rgba(0, 0, 0, .8);
-  --hazard: repeating-linear-gradient(-45deg, var(--yellow) 0 6px, #0a0f18 6px 12px);
 }
 
 /* ---------- 2. Base ---------- */
@@ -173,7 +140,6 @@ strong { font-weight: 640; color: var(--ink); }
 .btn-primary::before { content: ""; position: absolute; left: 0; top: 0; width: 5px; height: 5px; background: var(--yellow); }
 .btn-primary::after { display: none; }
 @media (hover: hover) { .btn-primary:hover { color: #fff; background: var(--accent); border-color: var(--accent); } }
-[data-theme="dark"] .btn-primary:hover { color: var(--on-black); }
 .btn-sm { min-height: 34px; padding: 0 12px; font-size: 12.5px; }
 
 .link {
@@ -257,8 +223,6 @@ strong { font-weight: 640; color: var(--ink); }
 .dock-btn .ico { width: 20px; height: 20px; transition: transform .16s ease; }
 @media (hover: hover) { .dock-btn:not([aria-current="page"]):hover { color: #fff; } .dock-btn:not([aria-current="page"]):hover .ico { transform: scale(1.14); } }
 .dock-btn[aria-current="page"] { color: #fff; }
-[data-theme="dark"] .dock-btn[aria-current="page"] { color: var(--accent-ink); }
-.dock-sep { width: 26px; height: 1px; background: rgba(255, 255, 255, .16); margin: 8px 0; }
 .dock-btn .tip {
   position: absolute; left: calc(100% + 14px); top: 50%; transform: translateY(-50%) translateX(-4px);
   padding: 4px 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
@@ -287,7 +251,6 @@ strong { font-weight: 640; color: var(--ink); }
 }
 .brand::before { content: ""; position: absolute; left: 6px; top: 6px; width: 4px; height: 4px; background: var(--yellow); }
 .brand b { color: var(--accent); font-weight: 800; }
-[data-theme="dark"] .brand b { color: #087a8b; }
 .tab-sep { width: 34px; height: 1px; background: var(--line-strong); position: relative; }
 .tab-sep::after { content: ""; position: absolute; right: -3px; top: -3px; width: 7px; height: 7px; border: 1px solid var(--line-strong); transform: rotate(45deg); background: var(--panel-solid); }
 .tab-title {
@@ -297,7 +260,6 @@ strong { font-weight: 640; color: var(--ink); }
   text-shadow: 0 1px 0 color-mix(in srgb, var(--panel-solid) 70%, transparent);
 }
 .tab-code { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .12em; padding: 2px 7px; color: #fff; background: var(--accent); text-shadow: none; }
-[data-theme="dark"] .tab-code { color: #06101c; }
 .tab-title .ico { width: 18px; height: 18px; color: var(--accent-ink); }
 
 .topbar { position: absolute; z-index: 3; top: 20px; right: 40px; height: var(--head-h); display: flex; align-items: center; gap: 14px; }
@@ -602,7 +564,6 @@ strong { font-weight: 640; color: var(--ink); }
   .dock-wrap { position: fixed; top: auto; bottom: max(12px, env(safe-area-inset-bottom)); left: 0; right: 0; height: auto; padding: 0 14px; }
   .dock { flex-direction: row; justify-content: space-around; width: 100%; max-width: 460px; margin: 0 auto; padding: 4px 8px; gap: 0; }
   .dock::before { display: none; }
-  .dock-sep { width: 1px; height: 26px; margin: 0; }
   .dock-btn { width: 48px; height: 48px; }
   .dock-btn .tip, .dock-indicator { display: none; }
   .dock-btn[aria-current="page"] { background: linear-gradient(0deg, var(--accent) 0 3px, color-mix(in srgb, var(--accent) 22%, transparent) 3px); }

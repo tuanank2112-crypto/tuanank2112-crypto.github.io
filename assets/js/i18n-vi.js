@@ -2,7 +2,6 @@
    English is the source text in index.html; a missing key falls back to it. */
 window.LENQ_VI = {
   "nav.main": "Điều hướng chính",
-  "theme.toggle": "Đổi giao diện sáng / tối",
   "lang.label": "Ngôn ngữ",
   "sub.aria": "Mục trong trang",
   "sub.foot": "Số liệu có log, video, hash kiểm chứng trong repo <a href=\"https://github.com/tuanank2112-crypto/modelopt101\" target=\"_blank\" rel=\"noopener\">modelopt101 ↗</a>",

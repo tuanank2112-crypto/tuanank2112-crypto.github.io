@@ -9,17 +9,14 @@
   <meta property="og:description" content="Edge AI (robot VLA models on a 4 GB Quadro T2000), GR00T optimization case study, AI agents, MCP and automation.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tuanank2112-crypto.github.io/">
-  <meta name="theme-color" content="#8fd0f5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#050a1a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#8fd0f5">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- Apply saved / system theme and saved language before first paint -->
+  <!-- Apply saved language before first paint (light theme only) -->
   <script>
     (function () {
       try {
-        var t = localStorage.getItem("lenq-theme");
-        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.dataset.theme = t;
+        localStorage.removeItem("lenq-theme"); // dark mode was removed; drop any saved choice
         if (localStorage.getItem("lenq-lang") === "vi") document.documentElement.lang = "vi";
       } catch (e) {}
     })();
@@ -40,8 +37,6 @@
       <a class="dock-btn" href="#projects" data-page-link="projects"><span class="ico i-box"></span><span class="tip" data-i18n="p.projects">Projects</span></a>
       <a class="dock-btn" href="#experience" data-page-link="experience"><span class="ico i-brief"></span><span class="tip" data-i18n="p.experience">Experience</span></a>
       <a class="dock-btn" href="#about" data-page-link="about"><span class="ico i-layers"></span><span class="tip" data-i18n="p.about">Stack &amp; Education</span></a>
-      <span class="dock-sep" aria-hidden="true"></span>
-      <button class="dock-btn" type="button" id="themeToggle" data-i18n-attr="aria-label:theme.toggle" aria-label="Toggle light / dark theme"><span class="ico i-sun" id="themeIcon"></span><span class="tip" id="themeTip">Dark mode</span></button>
     </nav>
   </div>
 
