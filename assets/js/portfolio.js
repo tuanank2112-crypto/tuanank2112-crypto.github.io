@@ -19,6 +19,39 @@
   const subPill = $(".sub-pill");
   const dock = $(".dock");
   const dockIndicator = $(".dock-indicator");
+
+  /* ---------- Language (English source, Vietnamese overlay) ---------- */
+  const VI = window.LENQ_VI || {};
+  const STR = {
+    en: { onPage: "On this page", filter: "Filter by group", projects: (n) => n + (n === 1 ? " project" : " projects"),
+          lat: "ms per step · lower is better", vram: "Peak VRAM vs the 4.0 GB limit",
+          dark: "Dark mode", light: "Light mode", copied: "Email copied", site: "Lê Như Ý (lenq) — AI & Edge AI Engineer" },
+    vi: { onPage: "Trong trang này", filter: "Lọc theo nhóm", projects: (n) => n + " dự án",
+          lat: "ms mỗi bước · thấp hơn là tốt hơn", vram: "VRAM đỉnh so với giới hạn 4.0 GB",
+          dark: "Giao diện tối", light: "Giao diện sáng", copied: "Đã copy email", site: "Lê Như Ý (lenq) — Kỹ sư AI & Edge AI" },
+  };
+  let lang = root.lang === "vi" ? "vi" : "en";
+  const t = (k) => STR[lang][k];
+  // Read data-<name>, or data-<name>-vi when Vietnamese is on and it exists.
+  const pick = (el, name) => (lang === "vi" && el.dataset[name + "Vi"] != null ? el.dataset[name + "Vi"] : el.dataset[name]);
+  const enHtml = new Map(), enAttr = new Map();
+  function applyText() {
+    $$("[data-i18n]").forEach((el) => {
+      if (!enHtml.has(el)) enHtml.set(el, el.innerHTML); // English source, captured once
+      const vi = VI[el.dataset.i18n];
+      el.innerHTML = lang === "vi" && vi != null ? vi : enHtml.get(el);
+    });
+    $$("[data-i18n-attr]").forEach((el) => {
+      if (!enAttr.has(el)) enAttr.set(el, {});
+      const store = enAttr.get(el);
+      el.dataset.i18nAttr.split(";").forEach((pair) => {
+        const [attr, key] = pair.split(":");
+        if (!(attr in store)) store[attr] = el.getAttribute(attr);
+        el.setAttribute(attr, lang === "vi" && VI[key] != null ? VI[key] : store[attr]);
+      });
+    });
+    $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"));
+  }
   let current = null;
   let spyLock = 0; // ignore scroll-spy while a programmatic scroll is running
 
@@ -60,15 +93,15 @@
   function buildSubmenu(page) {
     $$(".sub-btn", subItems).forEach((b) => b.remove());
     subChips.innerHTML = "";
-    const filters = page.dataset.filters ? JSON.parse(page.dataset.filters) : null;
-    $("#subTitle").textContent = filters ? "Lọc theo nhóm" : "Trong trang này";
+    const filters = page.dataset.filters ? JSON.parse(pick(page, "filters")) : null;
+    $("#subTitle").textContent = filters ? t("filter") : t("onPage");
 
     const items = filters
       ? filters.map(([key, label, icon]) => ({
           key, label, icon,
-          sub: (key === "all" ? $$(".project", page) : $$(`.project[data-category="${key}"]`, page)).length + " dự án",
+          sub: t("projects")((key === "all" ? $$(".project", page) : $$(`.project[data-category="${key}"]`, page)).length),
         }))
-      : $$("[data-nav]", page).map((s) => ({ key: s.id, label: s.dataset.nav, icon: s.dataset.navIcon || "i-right", sub: s.dataset.navSub || "" }));
+      : $$("[data-nav]", page).map((s) => ({ key: s.id, label: pick(s, "nav"), icon: s.dataset.navIcon || "i-right", sub: pick(s, "navSub") || "" }));
 
     items.forEach((it, i) => {
       const b = document.createElement("button");
@@ -155,9 +188,10 @@
       if (a.dataset.pageLink === id) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
-    $("#tabText").textContent = page.dataset.title;
+    $("#tabText").textContent = pick(page, "title");
     $("#tabIcon").className = "ico " + page.dataset.icon;
-    document.title = (id === "overview" ? "" : page.dataset.title + " · ") + "Lê Như Ý (lenq) — AI & Edge AI Engineer";
+    $("#tabCode").textContent = String(pageIds.indexOf(id) + 1).padStart(2, "0");
+    document.title = (id === "overview" ? "" : pick(page, "title") + " · ") + t("site");
     moveDockIndicator();
 
     if (changed) {
@@ -169,6 +203,13 @@
         page.classList.add("is-entering");
       }
       countUp(page);
+    }
+    else if (opts.force) {
+      // Language switch: rebuild labels but keep the scroll position and active item.
+      const active = $(".sub-btn[aria-current='true']");
+      const key = active && active.dataset.key;
+      buildSubmenu(page);
+      if (key) (page.dataset.filters ? applyFilter(page, key, true) : setSubActive(key, true));
     }
     if (opts.section) requestAnimationFrame(() => goToSection(opts.section));
   }
@@ -212,7 +253,7 @@
         // Replay the bar growth when a view appears.
         if (!el.hidden) $$(".track > span", el).forEach((s) => { s.style.animation = "none"; void s.offsetWidth; s.style.animation = ""; });
       });
-      $("#benchNote").textContent = v === "lat" ? "ms mỗi bước · thấp hơn là tốt hơn" : "VRAM đỉnh so với giới hạn 4.0 GB";
+      $("#benchNote").textContent = t(v);
     })
   );
 
@@ -221,7 +262,7 @@
   function syncThemeUi() {
     const dark = root.dataset.theme === "dark";
     themeIcon.className = "ico " + (dark ? "i-moon" : "i-sun");
-    themeTip.textContent = dark ? "Giao diện sáng" : "Giao diện tối";
+    themeTip.textContent = dark ? t("light") : t("dark");
   }
   $("#themeToggle").addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
@@ -246,13 +287,34 @@
       t.remove();
     }
     if (!ok) { location.href = "mailto:" + email; return; }
-    $("#toastText").textContent = "Đã copy email: " + email;
+    $("#toastText").textContent = t("copied") + ": " + email;
     toast.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
   });
 
+  /* ---------- Language switch ---------- */
+  function setLang(next) {
+    lang = next;
+    root.lang = next;
+    try { localStorage.setItem("lenq-lang", next); } catch (e) {}
+    applyText();
+    syncThemeUi();
+    const benchOn = $("[data-bench][aria-pressed='true']");
+    $("#benchNote").textContent = t(benchOn ? benchOn.dataset.bench : "lat");
+    if (current) show(current.id, { force: true });
+  }
+  $$("[data-lang]").forEach((b) => b.addEventListener("click", () => { if (b.dataset.lang !== lang) setLang(b.dataset.lang); }));
+
+  /* ---------- HUD clock (Hanoi time) ---------- */
+  const hudClock = $("#hudClock");
+  const tick = () => { hudClock.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Ho_Chi_Minh", hour12: false }); };
+  tick(); setInterval(tick, 1000);
+
   /* ---------- Boot ---------- */
+  applyText();
+  $("#benchNote").textContent = t("lat");
+  syncThemeUi();
   show(resolve(), location.hash.slice(1) === "benchmarks" ? { section: "ov-bench" } : {});
   // Fonts change metrics; re-measure indicators once they are ready.
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { moveDockIndicator(); spy(); });
