@@ -109,6 +109,7 @@ window.LENQ_VI = {
   "pj.4m": "Soạn thảo &amp; rà soát văn bản theo NĐ 30/2020",
   "pj.4": "Soạn văn bản hành chính, hợp đồng từ mô tả thông thường và chỉ ra lỗi thể thức kèm căn cứ pháp lý. Khoảng 100 mẫu, hơn 6,000 test chạy đạt.",
   "pj.4n": "Repo riêng của khách hàng",
+  "pj.priv": "Dự án khách hàng · mã nguồn riêng tư",
   "pj.5b": "4 giờ → 5 phút",
   "pj.5": "Tra cứu và đối chiếu mã số thuế hàng loạt từ Excel, kèm server cấp quyền trên Google Apps Script: từ cả buổi sáng xuống khoảng 5 phút.",
   "pj.6m": "Phụ trách agent core",
